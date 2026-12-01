@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="BE Avatar">
+  <defs>
+    <linearGradient id="beBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#beBg)"/>
+  <circle cx="64" cy="48" r="20" fill="#dbeafe"/>
+  <path d="M28 106c4-20 18-30 36-30s32 10 36 30" fill="#bfdbfe"/>
+  <rect x="82" y="14" width="32" height="18" rx="9" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="98" y="27" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="700" fill="#1e293b">BE</text>
+</svg>

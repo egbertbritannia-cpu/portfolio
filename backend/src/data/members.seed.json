@@ -1,0 +1,186 @@
+[
+  {
+    "id": "pm-minh-anh",
+    "fullName": "Nguyễn Minh Anh",
+    "role": "PM",
+    "avatarUrl": "/avatars/pm.svg",
+    "shortBio": "Product Manager định hướng giá trị thực tế, điều phối roadmap tinh gọn và giữ nhịp giao hàng đúng cam kết cho sản phẩm số.",
+    "skills": [
+      "Product Strategy",
+      "Agile / Scrum",
+      "Roadmap Planning",
+      "Stakeholder Alignment",
+      "Risk Management"
+    ],
+    "experience": [
+      {
+        "period": "2023 – Hiện tại",
+        "title": "Senior Product Manager",
+        "organization": "Ghost Studio",
+        "summary": "Điều phối team 4 vai trò phát triển các nền tảng web B2B/SaaS từ discovery đến release Phase 1 MVP."
+      },
+      {
+        "period": "2020 – 2023",
+        "title": "Product Owner",
+        "organization": "FinCore Vietnam",
+        "summary": "Quản lý backlog và tối ưu quy trình onboarding khách hàng doanh nghiệp, rút ngắn 30% thời gian go-live."
+      }
+    ],
+    "featuredProjects": [
+      {
+        "name": "Ghost Team Showcase Platform",
+        "description": "Xây dựng cổng giới thiệu năng lực đội ngũ phục vụ kết nối đối tác và tuyển dụng kỹ thuật.",
+        "role": "Product Manager",
+        "url": "https://github.com/egbertbritannia-cpu/ghost-project"
+      },
+      {
+        "name": "SME Merchant Portal",
+        "description": "Cổng tự phục vụ giúp doanh nghiệp vừa và nhỏ theo dõi đối soát và đơn hàng theo thời gian thực.",
+        "role": "Product Owner"
+      }
+    ],
+    "contacts": {
+      "email": "minhanh.pm@ghostproject.dev",
+      "linkedinUrl": "https://www.linkedin.com/in/minh-anh-pm-ghost",
+      "githubUrl": "https://github.com/minhanh-pm"
+    }
+  },
+  {
+    "id": "ba-quoc-bao",
+    "fullName": "Trần Quốc Bảo",
+    "role": "BA",
+    "avatarUrl": "/avatars/ba.svg",
+    "shortBio": "Business Analyst chuyên phân tích nghiệp vụ, chuẩn hóa đặc tả SRS/API contract và cầu nối minh bạch giữa khách hàng với kỹ thuật.",
+    "skills": [
+      "Business Analysis",
+      "SRS & User Stories",
+      "BPMN / Wireframing",
+      "API Contract Spec",
+      "Acceptance Criteria"
+    ],
+    "experience": [
+      {
+        "period": "2022 – Hiện tại",
+        "title": "Lead Business Analyst",
+        "organization": "Ghost Studio",
+        "summary": "Chuyển hóa bài toán kinh doanh thành PRD, SRS, luồng dữ liệu và tiêu chí nghiệm thu rõ ràng cho FE/BE."
+      },
+      {
+        "period": "2019 – 2022",
+        "title": "Business Analyst",
+        "organization": "VietCommerce Labs",
+        "summary": "Phân tích hệ thống quản lý kho đa kênh và chuẩn hóa quy trình UAT cùng các bên vận hành."
+      }
+    ],
+    "featuredProjects": [
+      {
+        "name": "Unified API Contract Blueprint",
+        "description": "Chuẩn hóa đặc tả dữ liệu và bộ acceptance criteria dùng chung cho team Product & Engineering.",
+        "role": "Lead BA",
+        "url": "https://github.com/egbertbritannia-cpu/ghost-project"
+      },
+      {
+        "name": "Omnichannel Order Workflow",
+        "description": "Tái thiết kế luồng xử lý đơn hàng và hoàn trả đa kênh giúp giảm 40% sai sót nhập liệu.",
+        "role": "Business Analyst"
+      }
+    ],
+    "contacts": {
+      "email": "quocbao.ba@ghostproject.dev",
+      "linkedinUrl": "https://www.linkedin.com/in/quoc-bao-ba-ghost",
+      "githubUrl": "https://github.com/quocbao-ba"
+    }
+  },
+  {
+    "id": "fe-thao-vy",
+    "fullName": "Lê Thảo Vy",
+    "role": "FE",
+    "avatarUrl": "/avatars/fe.svg",
+    "shortBio": "Frontend Engineer tập trung vào trải nghiệm người dùng mượt mà, giao diện responsive chuẩn mực và kiến trúc React/TypeScript sạch.",
+    "skills": [
+      "React & TypeScript",
+      "Tailwind CSS",
+      "Responsive UI",
+      "Accessibility (a11y)",
+      "Vitest & Playwright"
+    ],
+    "experience": [
+      {
+        "period": "2022 – Hiện tại",
+        "title": "Senior Frontend Engineer",
+        "organization": "Ghost Studio",
+        "summary": "Thiết kế hệ thống component tái sử dụng, tối ưu Web Vitals và đảm bảo trải nghiệm nhất quán trên Desktop và Mobile."
+      },
+      {
+        "period": "2020 – 2022",
+        "title": "Frontend Developer",
+        "organization": "NovaDesign Tech",
+        "summary": "Phát triển dashboard phân tích dữ liệu thời gian thực với React, Vite và kiểm thử giao diện tự động."
+      }
+    ],
+    "featuredProjects": [
+      {
+        "name": "Ghost Design System & Showcase UI",
+        "description": "Giao diện giới thiệu team đáp ứng đa thiết bị, tích hợp lọc vai trò và modal chi tiết mượt mà.",
+        "role": "Frontend Lead",
+        "url": "https://github.com/egbertbritannia-cpu/ghost-project"
+      },
+      {
+        "name": "Pulse Analytics Dashboard",
+        "description": "Bộ giao diện trực quan hóa dữ liệu vận hành đạt điểm Lighthouse Performance 98.",
+        "role": "Frontend Developer"
+      }
+    ],
+    "contacts": {
+      "email": "thaovy.fe@ghostproject.dev",
+      "linkedinUrl": "https://www.linkedin.com/in/thao-vy-fe-ghost",
+      "githubUrl": "https://github.com/thaovy-fe"
+    }
+  },
+  {
+    "id": "be-hoang-nam",
+    "fullName": "Phạm Hoàng Nam",
+    "role": "BE",
+    "avatarUrl": "/avatars/be.svg",
+    "shortBio": "Backend Engineer chú trọng tính ổn định của API, kiểm soát dữ liệu chặt chẽ bằng schema validation và kiểm thử hợp đồng tự động.",
+    "skills": [
+      "Node.js & TypeScript",
+      "Express 5",
+      "Zod Validation",
+      "REST API Design",
+      "Automated Testing"
+    ],
+    "experience": [
+      {
+        "period": "2022 – Hiện tại",
+        "title": "Senior Backend Engineer",
+        "organization": "Ghost Studio",
+        "summary": "Xây dựng dịch vụ RESTful với TypeScript strict, validation đầu vào nghiêm ngặt và độ phủ test API toàn diện."
+      },
+      {
+        "period": "2019 – 2022",
+        "title": "Backend Developer",
+        "organization": "CloudScale Asia",
+        "summary": "Phát triển các microservice xử lý đơn hàng và tích hợp cổng thanh toán chịu tải cao."
+      }
+    ],
+    "featuredProjects": [
+      {
+        "name": "Ghost Read-Only Profile API",
+        "description": "Dịch vụ API Node.js + Express 5 + Zod 4 cung cấp dữ liệu thành viên bất biến với contract testing chặt chẽ.",
+        "role": "Backend Lead",
+        "url": "https://github.com/egbertbritannia-cpu/ghost-project"
+      },
+      {
+        "name": "Gateway Rate-Limit & Audit Service",
+        "description": "Dịch vụ trung gian bảo vệ API nội bộ với cơ chế log chuẩn hóa và độ trễ dưới 15ms.",
+        "role": "Backend Developer"
+      }
+    ],
+    "contacts": {
+      "email": "hoangnam.be@ghostproject.dev",
+      "linkedinUrl": "https://www.linkedin.com/in/hoang-nam-be-ghost",
+      "githubUrl": "https://github.com/hoangnam-be"
+    }
+  }
+]
