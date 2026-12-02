@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "data": {
+    "createTime": "2026-12-01T12:26:24.286171Z",
+    "dataBoundary": "CONSUMER_3P",
+    "designTheme": {
+      "bodyFont": "INTER",
+      "colorMode": "LIGHT",
+      "customColor": "#4F46E5",
+      "headlineFont": "PLUS_JAKARTA_SANS",
+      "overrideNeutralColor": "#F8FAFC",
+      "overridePrimaryColor": "#4F46E5",
+      "overrideSecondaryColor": "#0F766E",
+      "overrideTertiaryColor": "#F97316",
+      "roundness": "ROUND_TWELVE"
+    },
+    "deviceType": "DESKTOP",
+    "metadata": {
+      "userRole": "OWNER"
+    },
+    "name": "projects/14439619491618225047",
+    "origin": "CLI",
+    "projectType": "PROJECT_DESIGN",
+    "sharingSettings": {
+      "accessType": "RESTRICTED",
+      "permissions": [
+        {
+          "email": "egbertbritannia@gmail.com",
+          "id": "71133849117",
+          "role": "OWNER"
+        }
+      ]
+    },
+    "thumbnailScreenshot": {
+      "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrBoYPNRYVzFtaCfQhS9-_xtZ-0IxyCuFLvX-X-YiswksEytQXMX4_ATzBBynOKOrDX8-7gXsK_XOGulzLJNOQ3uT4Z1WBYpJlIVOi0FTP0xZfKtmyPkuIA0RrX73JuAoZUa8fecp6fA45LHU_2gkIlNeCu1m5QSD20ga0J7dBNBDZ5HTdw_9aPwzF8zys2QPWEwsnWZLidCc_kZwI71YZJT7Vs99-4T88a6kmBTkKi_",
+      "name": "projects/14439619491618225047/files/5e5b097bc38d42c6b36849377576f89a"
+    },
+    "title": "Ghost Studio — Team Introduction (Phase 1 MVP)",
+    "updateTime": "2026-12-01T12:30:10.929571Z",
+    "visibility": "PRIVATE"
+  }
+}

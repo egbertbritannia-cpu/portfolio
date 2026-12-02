@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": {
+    "deviceType": "DESKTOP",
+    "height": "2082",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/57d5fb332e354ffaaa359d5eabd3a188:download",
+      "mimeType": "text/html",
+      "name": "projects/14439619491618225047/files/57d5fb332e354ffaaa359d5eabd3a188"
+    },
+    "name": "projects/14439619491618225047/screens/51ef31da670e4772a77d3537c7bad0d6",
+    "screenType": "DESIGN",
+    "screenshot": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/b22048bf7f1b4d96a8f31bd312bb45eb:download",
+      "mimeType": "png",
+      "name": "projects/14439619491618225047/files/b22048bf7f1b4d96a8f31bd312bb45eb"
+    },
+    "title": "Ghost Studio - Chi tiết thành viên & Trạng thái UI",
+    "width": "2560",
+    "id": "51ef31da670e4772a77d3537c7bad0d6"
+  }
+}

@@ -18,6 +18,9 @@
     "typecheck:backend": "npm --workspace=backend run typecheck",
     "test:backend": "npm --workspace=backend run test",
     "dev:frontend": "npm --workspace=frontend run dev",
+    "build:frontend": "npm --workspace=frontend run build",
+    "typecheck:frontend": "npm --workspace=frontend run typecheck",
+    "test:frontend": "npm --workspace=frontend run test",
     "build": "npm --workspaces --if-present run build",
     "typecheck": "npm --workspaces --if-present run typecheck",
     "test": "npm --workspaces --if-present test"

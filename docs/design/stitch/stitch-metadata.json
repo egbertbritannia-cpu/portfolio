@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-01T12:32:56.824Z",
+  "tool": "stitch-cli v0.13.0",
+  "modelId": "GEMINI_3_8_FLASH",
+  "projectId": "14439619491618225047",
+  "projectName": "projects/14439619491618225047",
+  "projectUrl": "https://stitch.google.com/projects/14439619491618225047",
+  "designSystemId": "assets/6527125714836338290",
+  "screens": [
+    {
+      "name": "desktop",
+      "screenId": "e04c199b321d49bc94ca8f51bf54da3e",
+      "deviceType": "DESKTOP",
+      "purpose": "M2+M3 Desktop Landing (Header, Hero/About, #team-members grid, Footer)",
+      "title": "Ghost Studio - Đội ngũ phát triển",
+      "url": "https://stitch.google.com/projects/14439619491618225047?node-id=e04c199b321d49bc94ca8f51bf54da3e",
+      "metadataFile": "docs/design/stitch/screen-desktop.json",
+      "urlFile": "docs/design/stitch/screen-desktop-url.json",
+      "exportedFiles": [
+        "docs/design/stitch/exports/desktop/e04c199b321d49bc94ca8f51bf54da3e.html",
+        "docs/design/stitch/exports/desktop/e04c199b321d49bc94ca8f51bf54da3e.png"
+      ]
+    },
+    {
+      "name": "modal",
+      "screenId": "51ef31da670e4772a77d3537c7bad0d6",
+      "deviceType": "DESKTOP",
+      "purpose": "M3 Detail Modal (role=dialog) & Loading Skeleton / Error+Retry states",
+      "title": "Ghost Studio - Chi tiết thành viên & Trạng thái UI",
+      "url": "https://stitch.google.com/projects/14439619491618225047?node-id=51ef31da670e4772a77d3537c7bad0d6",
+      "metadataFile": "docs/design/stitch/screen-modal.json",
+      "urlFile": "docs/design/stitch/screen-modal-url.json",
+      "exportedFiles": [
+        "docs/design/stitch/exports/modal/51ef31da670e4772a77d3537c7bad0d6.html",
+        "docs/design/stitch/exports/modal/51ef31da670e4772a77d3537c7bad0d6.png"
+      ]
+    },
+    {
+      "name": "mobile",
+      "screenId": "bc480b07e5c740b9bfd6304b4bb4dde0",
+      "deviceType": "MOBILE",
+      "purpose": "M2+M3+M4 Responsive Mobile (375x812 single-column, >=44px touch targets, zero overflow-x)",
+      "title": "Ghost Studio - Đội ngũ phát triển (Mobile)",
+      "url": "https://stitch.google.com/projects/14439619491618225047?node-id=bc480b07e5c740b9bfd6304b4bb4dde0",
+      "metadataFile": "docs/design/stitch/screen-mobile.json",
+      "urlFile": "docs/design/stitch/screen-mobile-url.json",
+      "exportedFiles": [
+        "docs/design/stitch/exports/mobile/bc480b07e5c740b9bfd6304b4bb4dde0.html",
+        "docs/design/stitch/exports/mobile/bc480b07e5c740b9bfd6304b4bb4dde0.png"
+      ]
+    }
+  ]
+}

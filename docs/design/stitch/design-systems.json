@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "resource": "design-system",
+    "items": [
+      {
+        "id": "6527125714836338290",
+        "designSystem": {
+          "displayName": "Ghost Studio MVP Design System",
+          "manifestJson": "{\"designMd\":\"\",\"version\":1,\"identity\":{\"name\":\"Ghost Studio MVP Design System\"},\"source\":\"harness\",\"isGeneratingComponents\":false,\"tokens\":{\"radius\":[{\"name\":\"DEFAULT\",\"id\":\"DEFAULT\",\"value\":\"12px\"}],\"type\":[{\"family\":\"Inter\",\"name\":\"Body\",\"id\":\"body\"},{\"name\":\"Headline\",\"id\":\"headline\",\"family\":\"Plus Jakarta Sans\"}],\"colors\":[{\"role\":\"neutral\",\"value\":\"#F8FAFC\",\"name\":\"Neutral\",\"id\":\"neutral\"},{\"role\":\"primary\",\"value\":\"#4F46E5\",\"id\":\"primary\",\"name\":\"Primary\"},{\"value\":\"#0F766E\",\"role\":\"secondary\",\"id\":\"secondary\",\"name\":\"Secondary\"},{\"value\":\"#F97316\",\"id\":\"tertiary\",\"role\":\"tertiary\",\"name\":\"Tertiary\"}]}}",
+          "theme": {
+            "bodyFont": "INTER",
+            "colorMode": "LIGHT",
+            "customColor": "#4F46E5",
+            "headlineFont": "PLUS_JAKARTA_SANS",
+            "overrideNeutralColor": "#F8FAFC",
+            "overridePrimaryColor": "#4F46E5",
+            "overrideSecondaryColor": "#0F766E",
+            "overrideTertiaryColor": "#F97316",
+            "roundness": "ROUND_TWELVE"
+          }
+        },
+        "name": "assets/6527125714836338290",
+        "version": "1"
+      }
+    ],
+    "returnedCount": 1,
+    "isTruncated": false
+  }
+}

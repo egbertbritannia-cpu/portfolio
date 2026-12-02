@@ -1,0 +1,140 @@
+{
+  "success": true,
+  "data": {
+    "outputComponents": [
+      {
+        "design": {
+          "screens": [
+            {
+              "designSystem": {
+                "designSystem": {
+                  "displayName": "Ghost Studio MVP Design System",
+                  "theme": {
+                    "bodyFont": "INTER",
+                    "colorMode": "LIGHT",
+                    "customColor": "#4F46E5",
+                    "headlineFont": "PLUS_JAKARTA_SANS",
+                    "overrideNeutralColor": "#F8FAFC",
+                    "overridePrimaryColor": "#4F46E5",
+                    "overrideSecondaryColor": "#0F766E",
+                    "overrideTertiaryColor": "#F97316",
+                    "roundness": "ROUND_TWELVE"
+                  }
+                },
+                "name": "assets/6527125714836338290",
+                "version": "1"
+              },
+              "deviceType": "MOBILE",
+              "generatedBy": "figaro_agent",
+              "height": "4932",
+              "htmlCode": {
+                "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/449b9e9c41924bc9a77313cc303b8364:download",
+                "mimeType": "text/html",
+                "name": "projects/14439619491618225047/files/449b9e9c41924bc9a77313cc303b8364"
+              },
+              "id": "bc480b07e5c740b9bfd6304b4bb4dde0",
+              "name": "projects/14439619491618225047/screens/bc480b07e5c740b9bfd6304b4bb4dde0",
+              "prompt": "Responsive mobile screen (375x812) in Vietnamese for Ghost Studio team introduction website, matching Ghost Studio MVP Design System (light mode, #4F46E5 Indigo primary, 12px roundness). Zero horizontal overflow, single-column stacked layout:\n1. Hero section (#hero):\n   - 4 role discipline badges wrapping cleanly: 'PM • Product', 'BA • Analysis', 'FE • Interface', 'BE • Architecture'\n   - H1 'Ghost Studio'\n   - Concise slogan 'Xây dựng sản phẩm số tinh gọn, minh bạch và bền vững' & orientation paragraph in Vietnamese\n   - Full-width >=44px height Indigo CTA button 'Khám phá đội ngũ →' linking to #team-members\n2. Team Members section (#team-members):\n   - H2 'Đội ngũ thành viên' with brief subtitle\n   - Cleanly wrapping filter pills: 'All', 'PM', 'BA', 'FE', 'BE' ('All' active in Indigo)\n   - 1-column vertical member card stack featuring 4 core members:\n     * Nguyễn Minh Triết (PM) — Lead Product Manager\n     * Trần Thu Hà (BA) — Senior Business Analyst\n     * Lê Hoàng Nam (FE) — Frontend Lead\n     * Phạm Quốc Bảo (BE) — Backend Architect\n     Each card has avatar/photo, role badge, name, title, short bio, skill tags, and 'Xem chi tiết' button.\n3. Mobile bottom-sheet style member detail preview at the bottom/overlay:\n   - Clean rounded-top bottom-sheet card previewing Nguyễn Minh Triết (PM • Product) with drag handle, close button, avatar with online indicator, bio, 'KỸ NĂNG & CHUYÊN MÔN CỐT LÕI' pills, and 'KINH NGHIỆM THỰC CHIẾN' timeline.",
+              "screenMetadata": {
+                "agentType": "PRO_AGENT",
+                "status": "COMPLETE"
+              },
+              "screenType": "DESIGN",
+              "screenshot": {
+                "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54:download",
+                "name": "projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54"
+              },
+              "theme": {
+                "bodyFont": "INTER",
+                "colorMode": "LIGHT",
+                "customColor": "#4F46E5",
+                "headlineFont": "PLUS_JAKARTA_SANS",
+                "overrideNeutralColor": "#F8FAFC",
+                "overridePrimaryColor": "#4F46E5",
+                "overrideSecondaryColor": "#0F766E",
+                "overrideTertiaryColor": "#F97316",
+                "roundness": "ROUND_TWELVE"
+              },
+              "title": "Ghost Studio - Đội ngũ phát triển (Mobile)",
+              "width": "780"
+            }
+          ],
+          "theme": {}
+        }
+      },
+      {
+        "text": "Đã hoàn thành màn hình di động (375x812) cho trang giới thiệu đội ngũ **Ghost Studio** bằng tiếng Việt, tuân thủ **Ghost Studio MVP Design System** với bố cục 1 cột không tràn ngang:\n\n- **Header di động gọn nhẹ**: Logo chữ *Ghost Studio* cùng hai liên kết điều hướng nhanh *Giới thiệu* và *Thành viên*.\n- **Phần Hero (`#hero`)**: 4 huy hiệu chuyên môn (*PM • Product*, *BA • Analysis*, *FE • Interface*, *BE • Architecture*), tiêu đề H1 *Ghost Studio*, slogan, đoạn mô tả định hướng và nút CTA Indigo toàn chiều rộng (*Khám phá đội ngũ →*, chiều cao >=44px) dẫn tới `#team-members`.\n- **Phần Đội ngũ thành viên (`#team-members`)**: Tiêu đề H2 *Đội ngũ thành viên*, nhóm nút lọc tự động xuống dòng gọn gàng (*All*, *PM*, *BA*, *FE*, *BE*), danh sách thẻ thành viên xếp dọc 1 cột (Nguyễn Minh Triết, Trần Thu Hà, Lê Hoàng Nam, Phạm Quốc Bảo) và phần xem trước chi tiết thành viên dạng **bottom-sheet** trên di động."
+      },
+      {
+        "suggestion": "Tạo thêm màn hình chi tiết thành viên riêng cho mobile"
+      },
+      {
+        "suggestion": "Điều chỉnh màu sắc nút CTA hoặc bộ lọc thành viên"
+      },
+      {
+        "suggestion": "Cập nhật nội dung mô tả của các thành viên"
+      }
+    ],
+    "projectId": "14439619491618225047",
+    "sessionId": "17166894203040026637",
+    "designSystem": {
+      "designSystem": {
+        "displayName": "Ghost Studio MVP Design System",
+        "theme": {
+          "bodyFont": "INTER",
+          "colorMode": "LIGHT",
+          "customColor": "#4F46E5",
+          "headlineFont": "PLUS_JAKARTA_SANS",
+          "overrideNeutralColor": "#F8FAFC",
+          "overridePrimaryColor": "#4F46E5",
+          "overrideSecondaryColor": "#0F766E",
+          "overrideTertiaryColor": "#F97316",
+          "roundness": "ROUND_TWELVE"
+        }
+      },
+      "name": "assets/6527125714836338290",
+      "version": "1"
+    },
+    "deviceType": "MOBILE",
+    "generatedBy": "figaro_agent",
+    "height": "4932",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/449b9e9c41924bc9a77313cc303b8364:download",
+      "mimeType": "text/html",
+      "name": "projects/14439619491618225047/files/449b9e9c41924bc9a77313cc303b8364"
+    },
+    "id": "bc480b07e5c740b9bfd6304b4bb4dde0",
+    "name": "projects/14439619491618225047/screens/bc480b07e5c740b9bfd6304b4bb4dde0",
+    "prompt": "Responsive mobile screen (375x812) in Vietnamese for Ghost Studio team introduction website, matching Ghost Studio MVP Design System (light mode, #4F46E5 Indigo primary, 12px roundness). Zero horizontal overflow, single-column stacked layout:\n1. Hero section (#hero):\n   - 4 role discipline badges wrapping cleanly: 'PM • Product', 'BA • Analysis', 'FE • Interface', 'BE • Architecture'\n   - H1 'Ghost Studio'\n   - Concise slogan 'Xây dựng sản phẩm số tinh gọn, minh bạch và bền vững' & orientation paragraph in Vietnamese\n   - Full-width >=44px height Indigo CTA button 'Khám phá đội ngũ →' linking to #team-members\n2. Team Members section (#team-members):\n   - H2 'Đội ngũ thành viên' with brief subtitle\n   - Cleanly wrapping filter pills: 'All', 'PM', 'BA', 'FE', 'BE' ('All' active in Indigo)\n   - 1-column vertical member card stack featuring 4 core members:\n     * Nguyễn Minh Triết (PM) — Lead Product Manager\n     * Trần Thu Hà (BA) — Senior Business Analyst\n     * Lê Hoàng Nam (FE) — Frontend Lead\n     * Phạm Quốc Bảo (BE) — Backend Architect\n     Each card has avatar/photo, role badge, name, title, short bio, skill tags, and 'Xem chi tiết' button.\n3. Mobile bottom-sheet style member detail preview at the bottom/overlay:\n   - Clean rounded-top bottom-sheet card previewing Nguyễn Minh Triết (PM • Product) with drag handle, close button, avatar with online indicator, bio, 'KỸ NĂNG & CHUYÊN MÔN CỐT LÕI' pills, and 'KINH NGHIỆM THỰC CHIẾN' timeline.",
+    "screenMetadata": {
+      "agentType": "PRO_AGENT",
+      "status": "COMPLETE"
+    },
+    "screenType": "DESIGN",
+    "screenshot": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54:download",
+      "name": "projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54"
+    },
+    "theme": {
+      "bodyFont": "INTER",
+      "colorMode": "LIGHT",
+      "customColor": "#4F46E5",
+      "headlineFont": "PLUS_JAKARTA_SANS",
+      "overrideNeutralColor": "#F8FAFC",
+      "overridePrimaryColor": "#4F46E5",
+      "overrideSecondaryColor": "#0F766E",
+      "overrideTertiaryColor": "#F97316",
+      "roundness": "ROUND_TWELVE"
+    },
+    "title": "Ghost Studio - Đội ngũ phát triển (Mobile)",
+    "width": "780",
+    "imageUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54:download",
+    "agentText": "Đã hoàn thành màn hình di động (375x812) cho trang giới thiệu đội ngũ **Ghost Studio** bằng tiếng Việt, tuân thủ **Ghost Studio MVP Design System** với bố cục 1 cột không tràn ngang:\n\n- **Header di động gọn nhẹ**: Logo chữ *Ghost Studio* cùng hai liên kết điều hướng nhanh *Giới thiệu* và *Thành viên*.\n- **Phần Hero (`#hero`)**: 4 huy hiệu chuyên môn (*PM • Product*, *BA • Analysis*, *FE • Interface*, *BE • Architecture*), tiêu đề H1 *Ghost Studio*, slogan, đoạn mô tả định hướng và nút CTA Indigo toàn chiều rộng (*Khám phá đội ngũ →*, chiều cao >=44px) dẫn tới `#team-members`.\n- **Phần Đội ngũ thành viên (`#team-members`)**: Tiêu đề H2 *Đội ngũ thành viên*, nhóm nút lọc tự động xuống dòng gọn gàng (*All*, *PM*, *BA*, *FE*, *BE*), danh sách thẻ thành viên xếp dọc 1 cột (Nguyễn Minh Triết, Trần Thu Hà, Lê Hoàng Nam, Phạm Quốc Bảo) và phần xem trước chi tiết thành viên dạng **bottom-sheet** trên di động.",
+    "suggestions": [
+      "Tạo thêm màn hình chi tiết thành viên riêng cho mobile",
+      "Điều chỉnh màu sắc nút CTA hoặc bộ lọc thành viên",
+      "Cập nhật nội dung mô tả của các thành viên"
+    ],
+    "ready": true
+  }
+}

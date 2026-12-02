@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "data": {
+    "designSystem": {
+      "displayName": "Ghost Studio MVP Design System",
+      "theme": {
+        "bodyFont": "INTER",
+        "colorMode": "LIGHT",
+        "customColor": "#4F46E5",
+        "headlineFont": "PLUS_JAKARTA_SANS",
+        "overrideNeutralColor": "#F8FAFC",
+        "overridePrimaryColor": "#4F46E5",
+        "overrideSecondaryColor": "#0F766E",
+        "overrideTertiaryColor": "#F97316",
+        "roundness": "ROUND_TWELVE"
+      }
+    },
+    "name": "assets/6527125714836338290",
+    "version": "1",
+    "id": "6527125714836338290",
+    "applyCommand": "stitch edit screen <screen-id> --project 14439619491618225047 --design-system 6527125714836338290"
+  }
+}

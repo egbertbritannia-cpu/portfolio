@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "data": {
+    "resource": "screen",
+    "items": [],
+    "returnedCount": 0,
+    "isTruncated": false
+  }
+}

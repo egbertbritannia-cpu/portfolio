@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": {
+    "deviceType": "MOBILE",
+    "height": "4932",
+    "htmlCode": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/449b9e9c41924bc9a77313cc303b8364:download",
+      "mimeType": "text/html",
+      "name": "projects/14439619491618225047/files/449b9e9c41924bc9a77313cc303b8364"
+    },
+    "name": "projects/14439619491618225047/screens/bc480b07e5c740b9bfd6304b4bb4dde0",
+    "screenType": "DESIGN",
+    "screenshot": {
+      "downloadUrl": "https://stitch.googleapis.com/v1/projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54:download",
+      "mimeType": "png",
+      "name": "projects/14439619491618225047/files/4c6fefc75bd146bfa12d6a03c95b0f54"
+    },
+    "title": "Ghost Studio - Đội ngũ phát triển (Mobile)",
+    "width": "780",
+    "id": "bc480b07e5c740b9bfd6304b4bb4dde0"
+  }
+}

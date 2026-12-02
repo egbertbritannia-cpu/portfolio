@@ -1,0 +1,68 @@
+{
+  "$schema": "https://stitch.withgoogle.com/schemas/design-tokens.json",
+  "projectId": "14439619491618225047",
+  "designSystemId": "assets/6527125714836338290",
+  "displayName": "Ghost Studio MVP Design System",
+  "colorMode": "LIGHT",
+  "colors": {
+    "canvas": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#F1F5F9",
+    "border": "#E2E8F0",
+    "inkPrimary": "#0F172A",
+    "inkSecondary": "#475669",
+    "inkMuted": "#64748B",
+    "primary": "#4F46E5",
+    "primaryHover": "#4338CA",
+    "primaryRing": "#6366F1",
+    "roles": {
+      "PM": {
+        "background": "#EEF2FF",
+        "text": "#312E81",
+        "border": "#C7D2FE",
+        "avatarGradient": ["#312E81", "#6366F1"]
+      },
+      "BA": {
+        "background": "#F0FDFA",
+        "text": "#0F766E",
+        "border": "#99F6E4",
+        "avatarGradient": ["#0F766E", "#14B8A6"]
+      },
+      "FE": {
+        "background": "#FFF7ED",
+        "text": "#9A3412",
+        "border": "#FED7AA",
+        "avatarGradient": ["#9A3412", "#F97316"]
+      },
+      "BE": {
+        "background": "#EFF6FF",
+        "text": "#1E293B",
+        "border": "#BFDBFE",
+        "avatarGradient": ["#1E293B", "#3B82F6"]
+      }
+    }
+  },
+  "typography": {
+    "headlineFont": "PLUS_JAKARTA_SANS",
+    "bodyFont": "INTER",
+    "fontFamilyStack": "\"Plus Jakarta Sans\", \"Inter\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "scale": {
+      "h1": "2.25rem / 3rem / 3.75rem (font-extrabold, tracking-tight)",
+      "h2": "1.5rem / 1.875rem (font-bold, tracking-tight)",
+      "slogan": "1.25rem / 1.5rem (font-semibold)",
+      "body": "1rem / 1.125rem (leading-relaxed)"
+    }
+  },
+  "radii": {
+    "stitchRoundness": "ROUND_TWELVE",
+    "card": "1rem (rounded-2xl)",
+    "button": "0.75rem (rounded-xl)",
+    "badge": "9999px (rounded-full)"
+  },
+  "spacing": {
+    "containerMaxWidth": "72rem (max-w-6xl)",
+    "containerPaddingX": "1rem / 1.5rem / 2rem (px-4 sm:px-6 lg:px-8)",
+    "sectionPaddingY": "3rem / 4rem / 5rem (py-12 sm:py-16 lg:py-20)",
+    "minTouchTarget": "44px (min-h-[44px])"
+  }
+}
