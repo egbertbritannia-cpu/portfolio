@@ -51,7 +51,7 @@ export function Header() {
 
         <nav
           aria-label="Điều hướng chính"
-          className="flex items-center gap-1 sm:gap-2"
+          className="flex flex-wrap items-center gap-1 sm:gap-2"
         >
           <a
             href="#hero"
@@ -77,6 +77,12 @@ export function Header() {
             <kbd aria-hidden="true" className="hidden rounded border border-indigo-200 px-1.5 py-0.5 text-xs md:inline">
               Alt + Shift + P
             </kbd>
+          </a>
+          <a
+            href="/personal/"
+            className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-indigo-700 transition-colors hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+          >
+            Hồ sơ cá nhân
           </a>
         </nav>
       </div>
