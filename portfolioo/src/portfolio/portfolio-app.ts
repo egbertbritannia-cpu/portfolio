@@ -231,7 +231,7 @@ export class BlocksBluePortfolioApp {
             <div class="flat-block hero-primary-block" data-ax="b" id="hero-blue-block">
               <div>
                 <div class="editorial-kicker-ink">${escapeHtml(profile.roleTitle)}</div>
-                <h1 class="hero-headline split" id="hero-kinetic-headline">${escapeHtml(profile.headline)}</h1>
+                <h1 class="hero-headline split" id="hero-kinetic-headline" aria-label="${escapeHtml(profile.headline)}">${escapeHtml(profile.headline)}</h1>
                 <p class="hero-lead">${escapeHtml(profile.bio)}</p>
                 <div class="hero-meta-line">
                   <span>${escapeHtml(profile.location)}</span>
