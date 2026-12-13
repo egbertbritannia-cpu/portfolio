@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci --no-audit --no-fund && npm --prefix portfolioo ci --no-audit --no-fund",
+  "buildCommand": "npm run build && npm --prefix portfolioo run build && node scripts/assemble-vercel.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/ghost.ts": { "includeFiles": "backend/src/data/**" }
+  },
+  "redirects": [
+    { "source": "/portfolioo", "destination": "/portfolioo/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/:route(health|members)", "destination": "/api/ghost?vercelRoute=:route" },
+    { "source": "/api/members/:id", "destination": "/api/ghost?vercelRoute=members/:id" },
+    { "source": "/portfolioo/", "destination": "/portfolioo/index.html" }
+  ]
+}
