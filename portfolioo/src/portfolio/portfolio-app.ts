@@ -1,15 +1,8 @@
-/**
- * "Blocks Blue" Interactive Personal Portfolio Application (`src/portfolio/portfolio-app.ts`)
- *
- * Combines flat saturated Cobalt Blue geometric blocks, GSAP one-axis spring reveals,
- * kinetic split headlines, DOM digit-strip odometers, the 53×7 Blue Craft Canvas Grid,
- * an instant "Ask My Portfolio" query block, and
- * slide-over Case Study & Profile Customizer drawers.
- */
+/** Blocks Blue portfolio view, interactive craft grid, and detail drawers. */
 
 import gsap from 'gsap';
 import { portfolioData } from './profile-content.js';
-import { Odometer, initOdometers, type OdometerElement } from '../design/components/odometer.js';
+import { Odometer, initOdometers } from '../design/components/odometer.js';
 import { SOFT, isReducedMotion } from '../design/motion.js';
 import {
   BLUE_RAMP_HEX,
@@ -66,7 +59,6 @@ export class BlocksBluePortfolioApp {
   private craftGrid: CraftGridCanvas | null = null;
 
   private activeWorkFilter: DisciplineKey | 'all' = 'all';
-  private activeGridLens: DisciplineKey | 'all' = 'all';
   private activeAskQuestion: string = PORTFOLIO_SAMPLE_QUESTIONS[0]!;
   private pinnedCraftDay: CraftDay;
   private rangeOdo: Odometer | null = null;
@@ -134,7 +126,7 @@ export class BlocksBluePortfolioApp {
     });
   }
 
-  public renderApp(): void {
+  private renderApp(): void {
     if (this.craftGrid) {
       this.craftGrid.destroy();
       this.craftGrid = null;
@@ -206,15 +198,15 @@ export class BlocksBluePortfolioApp {
 
     this.root.innerHTML = `
       <!-- Strict 3-Zone Top Bar Contract -->
-      <header class="portfolio-topbar" data-testid="portfolio-topbar">
+      <header class="portfolio-topbar">
         <div class="portfolio-topbar-inner">
           <a href="#overview" class="topbar-brand" id="brand-wordmark">${escapeHtml(profile.name)}</a>
 
           <nav class="topbar-nav" aria-label="Primary navigation">
-            <a href="#selected-work" class="topbar-link" data-nav-link="selected-work">Selected Work</a>
-            <a href="#craft-grid" class="topbar-link" data-nav-link="craft-grid">Craft Grid</a>
-            <a href="#experience" class="topbar-link" data-nav-link="experience">Experience</a>
-            <a href="#ask-studio" class="topbar-link" data-nav-link="ask-studio">Ask &amp; Contact</a>
+            <a href="#selected-work" class="topbar-link">Selected Work</a>
+            <a href="#craft-grid" class="topbar-link">Craft Grid</a>
+            <a href="#experience" class="topbar-link">Experience</a>
+            <a href="#ask-studio" class="topbar-link">Ask &amp; Contact</a>
           </nav>
 
           <button type="button" class="blk-btn blk-btn-primary" id="topbar-contact-cta">
@@ -227,7 +219,7 @@ export class BlocksBluePortfolioApp {
         <!-- Section 01: Split-Screen Flat Blocks Hero + Full-Width Odometer KPI Strip -->
         <section class="portfolio-section" aria-label="Introduction">
           <div class="hero-split-grid">
-            <div class="flat-block hero-primary-block" data-ax="b" id="hero-blue-block">
+            <div class="flat-block hero-primary-block" id="hero-introduction">
               <div>
                 <div class="editorial-kicker-ink">${escapeHtml(profile.roleTitle)}</div>
                 <h1 class="hero-headline" id="hero-headline">${escapeHtml(profile.headline)}</h1>
@@ -249,7 +241,7 @@ export class BlocksBluePortfolioApp {
               </div>
             </div>
 
-            <div class="flat-block hero-portrait-block" data-ax="b" id="hero-portrait-card">
+            <div class="flat-block hero-portrait-block" id="hero-portrait-card">
               <div class="hero-portrait-media">
                 ${this.renderResilientImageHtml(
                   profile.portraitUrl,
@@ -288,9 +280,9 @@ export class BlocksBluePortfolioApp {
             </div>
 
             <div class="segmented-bar" role="group" aria-label="Filter projects by discipline" id="work-filter-bar">
-              <button type="button" class="seg-btn" data-work-filter="all" aria-pressed="true">All Work</button>
-              <button type="button" class="seg-btn" data-work-filter="systems" aria-pressed="false">Software</button>
-              <button type="button" class="seg-btn" data-work-filter="creative" aria-pressed="false">Research</button>
+              <button type="button" class="seg-btn" data-work-filter="all" aria-pressed="${this.activeWorkFilter === 'all'}">All Work</button>
+              <button type="button" class="seg-btn" data-work-filter="systems" aria-pressed="${this.activeWorkFilter === 'systems'}">Software</button>
+              <button type="button" class="seg-btn" data-work-filter="creative" aria-pressed="${this.activeWorkFilter === 'creative'}">Research</button>
             </div>
           </div>
 
@@ -679,14 +671,14 @@ export class BlocksBluePortfolioApp {
     });
 
     // Dedicated Odometers for Craft Range & Ask Answer
-    const rangeOdoEl = this.root.querySelector<OdometerElement>('#craft-range-odo');
+    const rangeOdoEl = this.root.querySelector<HTMLElement>('#craft-range-odo');
     if (rangeOdoEl) {
       const initialText = rangeOdoEl.textContent ?? '0';
       this.rangeOdo = new Odometer(rangeOdoEl, initialText.replace(/\d/g, '0'));
       this.rangeOdo.rollToFormatted(initialText, { dur: 0.65 });
     }
 
-    const askOdoEl = this.root.querySelector<OdometerElement>('#ask-answer-odo');
+    const askOdoEl = this.root.querySelector<HTMLElement>('#ask-answer-odo');
     if (askOdoEl) {
       const initialText = askOdoEl.textContent ?? '0';
       this.askOdo = new Odometer(askOdoEl, initialText.replace(/\d/g, '0'));
@@ -695,7 +687,7 @@ export class BlocksBluePortfolioApp {
 
     // Animate the headline as one block so the browser can wrap whole words.
     const rm = isReducedMotion();
-    const heroBlock = this.root.querySelector<HTMLElement>('#hero-blue-block');
+    const heroBlock = this.root.querySelector<HTMLElement>('#hero-introduction');
     const portraitBlock = this.root.querySelector<HTMLElement>('#hero-portrait-card');
     const headlineEl = this.root.querySelector<HTMLElement>('#hero-headline');
 
@@ -794,7 +786,6 @@ export class BlocksBluePortfolioApp {
     gridLensBtns.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const lens = (btn.dataset.gridLens ?? 'all') as DisciplineKey | 'all';
-        this.activeGridLens = lens;
         gridLensBtns.forEach((b) =>
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
         );

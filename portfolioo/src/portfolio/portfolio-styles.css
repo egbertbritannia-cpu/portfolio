@@ -1,12 +1,4 @@
-/**
- * "Blocks Blue" CSS Design System (`src/portfolio/portfolio-styles.css`)
- *
- * Preserves the exact "Blocks" visual DNA — flat saturated rectangular color fields,
- * zero gradients, zero glow, zero grain, sharp 0px corners, crisp 1.5px structural borders,
- * self-hosted Inter Tight + JetBrains Mono typography, DOM digit-strip odometers (.odo),
- * kinetic split headlines (.split), and dotted-leader tabular rows (.rc) — re-anchored
- * around Electric Cobalt Blue (#4D8EFF) as the primary signature color.
- */
+/* Blocks Blue portfolio theme */
 
 :root {
   /* 60% Dominant Cool-Ink Neutral Canvas (<5% saturation) */
@@ -30,16 +22,7 @@
   /* 10% High-Intent Blue Signature Palette (WCAG AA >= 6.1:1 against --ink) */
   --blue-primary: #4d8eff;
   --blue-ice: #7cc4ff;
-  --blue-periwinkle: #8da4ff;
-  --blue-cyan: #5ce1e6;
   --blue-deep: #1d4ed8;
-  --mint-accent: #6ee7b7;
-
-  /* Legacy alias variables for shared design components (Odometer / KineticText) */
-  --c1: #4d8eff;
-  --c2: #7cc4ff;
-  --c3: #8da4ff;
-  --c4: #5ce1e6;
 
   --font-display: 'Inter Tight', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -176,13 +159,11 @@ a {
   transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.topbar-link:hover,
-.topbar-link[aria-current='true'] {
+.topbar-link:hover {
   color: var(--blue-on-cream);
 }
 
-.topbar-link:hover::after,
-.topbar-link[aria-current='true']::after {
+.topbar-link:hover::after {
   transform: scaleX(1);
 }
 
@@ -328,40 +309,9 @@ a {
   position: relative;
   overflow: hidden;
   will-change: transform, opacity;
-}
-
-.flat-block[data-ax='b'] {
   transform-origin: 50% 100%;
 }
 
-.flat-block[data-ax='l'] {
-  transform-origin: 0% 50%;
-}
-
-.flat-block[data-ax='r'] {
-  transform-origin: 100% 50%;
-}
-
-.block-blue {
-  background: var(--blue-primary);
-  color: var(--ink);
-}
-
-.block-ice {
-  background: var(--blue-ice);
-  color: var(--ink);
-}
-
-.block-bone {
-  background: var(--bone);
-  color: var(--ink);
-}
-
-.block-surface {
-  background: var(--ink-elevated);
-  color: var(--bone);
-  border: 1.5px solid var(--rule-dark);
-}
 
 /* ---------- Hero Split & Full-Width Odometer KPI Strip ---------- */
 .hero-split-grid {
@@ -508,21 +458,13 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-.kpi-number sup {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--blue-primary);
-  margin: 0.3em 0 0 0.2em;
-}
-
 .kpi-label {
   font-size: 14px;
   color: var(--canvas-muted);
   line-height: 1.4;
 }
 
-/* ---------- Odometer & Kinetic Split Primitives ---------- */
+/* ---------- Odometer ---------- */
 .odo {
   display: inline-flex;
   align-items: flex-start;
@@ -557,22 +499,6 @@ a {
 
 .odo .z {
   opacity: 0.25;
-}
-
-.odo.hide .z {
-  opacity: 0;
-}
-
-.split .ln {
-  display: block;
-  overflow: hidden;
-  padding: 0.04em 0.02em 0.14em;
-  margin: -0.04em -0.02em -0.14em;
-}
-
-.split .l {
-  display: inline-block;
-  will-change: transform;
 }
 
 /* ---------- Segmented Filter Bar (Functional Buttons) ---------- */
@@ -644,34 +570,6 @@ a {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: stretch;
-}
-
-.work-card-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background: var(--ink-surface);
-  overflow: hidden;
-  border-bottom: 1.5px solid var(--rule-dark);
-}
-
-.work-card-flagship .work-card-media {
-  aspect-ratio: auto;
-  min-height: 360px;
-  border-bottom: 0;
-  border-right: 1.5px solid var(--rule-dark);
-}
-
-.work-card-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.work-card:hover .work-card-media img {
-  transform: scale(1.025);
 }
 
 .work-card-typographic-art {
@@ -905,56 +803,12 @@ a {
 .profile-list { padding-left: 1.25em; margin-top: 10px; }
 .profile-list li + li { margin-top: 8px; }
 
-.rc-row {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding: 11px 8px;
-  width: 100%;
-  text-align: left;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  border-bottom: 1px solid rgba(11, 14, 20, 0.14);
-  transition: background-color 0.14s ease;
-}
-
-.rc-row:hover {
-  background: rgba(11, 14, 20, 0.08);
-}
-
 .rc-swatch {
   width: 10px;
   height: 10px;
   display: inline-block;
   flex-shrink: 0;
   border: 1px solid var(--ink);
-}
-
-.rc-date {
-  font-size: 12px;
-  opacity: 0.75;
-  min-width: 66px;
-  flex-shrink: 0;
-}
-
-.rc-name {
-  font-weight: 600;
-}
-
-.rc-leader {
-  flex: 1;
-  border-bottom: 1.5px dotted rgba(11, 14, 20, 0.45);
-  transform: translateY(-3px);
-  min-width: 16px;
-}
-
-.rc-metric {
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* ---------- Section 05: "Ask My Portfolio" & Direct Contact ---------- */
@@ -1189,22 +1043,6 @@ a {
   gap: 24px;
 }
 
-.drawer-media-frame {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--ink);
-  border: 2px solid var(--ink);
-  overflow: hidden;
-  position: relative;
-}
-
-.drawer-media-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .editor-field-group {
   display: flex;
   flex-direction: column;
@@ -1234,11 +1072,6 @@ a {
   .exp-two-col,
   .ask-contact-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .work-card-flagship .work-card-media {
-    border-right: 0;
-    border-bottom: 1.5px solid var(--rule-dark);
   }
 
   .kpi-strip {

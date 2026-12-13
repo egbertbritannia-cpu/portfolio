@@ -8,13 +8,8 @@ import './portfolio/portfolio-styles.css';
 
 import { BlocksBluePortfolioApp } from './portfolio/portfolio-app.js';
 
-export function bootstrapPortfolio(root: HTMLElement): BlocksBluePortfolioApp {
-  const app = new BlocksBluePortfolioApp(root);
-  root.dataset.ready = 'true';
-  return app;
-}
-
-const rootEl = typeof document !== 'undefined' ? document.getElementById('app') : null;
+const rootEl = document.getElementById('app');
 if (rootEl) {
-  bootstrapPortfolio(rootEl);
+  new BlocksBluePortfolioApp(rootEl);
+  rootEl.dataset.ready = 'true';
 }

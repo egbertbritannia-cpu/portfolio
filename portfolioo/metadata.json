@@ -1,8 +1,0 @@
-{
-  "name": "Blocks Blue — Personal Engineering & Design Portfolio",
-  "description": "Interactive personal portfolio crafted in the flat geometric Blocks design system with electric cobalt blue accents, kinetic typography, digit-strip odometers, and a 365-day craft canvas grid.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
