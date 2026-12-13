@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { Header } from "../components/Header";
 
 describe("Header", () => {
@@ -26,5 +26,23 @@ describe("Header", () => {
     expect(
       screen.queryByRole("link", { name: /admin|quản trị|đăng nhập|login/i })
     ).not.toBeInTheDocument();
+  });
+
+  it("opens Blocks Blue with Alt+Shift+P without capturing other modifiers", () => {
+    render(<Header />);
+
+    const link = screen.getByRole("link", { name: "Blocks Blue" });
+    expect(link).toHaveAttribute("href", "/portfolioo/");
+    expect(link).toHaveAttribute("aria-keyshortcuts", "Alt+Shift+P");
+
+    const onOpen = vi.fn((event: MouseEvent) => event.preventDefault());
+    link.addEventListener("click", onOpen);
+
+    fireEvent.keyDown(window, { code: "KeyP", altKey: true });
+    fireEvent.keyDown(window, { code: "KeyP", altKey: true, shiftKey: true, ctrlKey: true });
+    expect(onOpen).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(window, { code: "KeyP", altKey: true, shiftKey: true });
+    expect(onOpen).toHaveBeenCalledOnce();
   });
 });
