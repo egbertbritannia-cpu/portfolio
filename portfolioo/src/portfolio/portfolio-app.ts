@@ -3,11 +3,12 @@
  *
  * Combines flat saturated Cobalt Blue geometric blocks, GSAP one-axis spring reveals,
  * kinetic split headlines, DOM digit-strip odometers, the 53×7 Blue Craft Canvas Grid,
- * dotted-leader tabular ship logs, an instant "Ask My Portfolio" query block, and
+ * an instant "Ask My Portfolio" query block, and
  * slide-over Case Study & Profile Customizer drawers.
  */
 
 import gsap from 'gsap';
+import { portfolioData } from './profile-content.js';
 import { animateKineticTextIn } from '../design/components/kinetic-text.js';
 import { Odometer, initOdometers, type OdometerElement } from '../design/components/odometer.js';
 import { SOFT, isReducedMotion } from '../design/motion.js';
@@ -28,7 +29,6 @@ import {
   type CraftDay,
   type DisciplineKey,
   type PortfolioState,
-  type ShipLogEntry,
 } from './portfolio-data.js';
 
 const MONTH_NAMES = [
@@ -141,16 +141,16 @@ export class BlocksBluePortfolioApp {
       this.craftGrid = null;
     }
 
-    const { profile, experience, testimonial, shipLog } = this.state;
-    const totalYearCommits = this.craftDays.reduce((acc, d) => acc + d.commits, 0);
-    const totalYearCommitsFormatted = totalYearCommits.toLocaleString('en-US');
-    const releaseDaysCount = this.craftDays.filter((d) => d.isReleaseDay).length;
-
-    const initialAsk = answerPortfolioQuestion(
-      this.activeAskQuestion,
-      this.state,
-      this.craftDays
-    );
+    const { profile, projects, experience } = this.state;
+    const { about, skills } = portfolioData;
+    const initialAsk = answerPortfolioQuestion(this.activeAskQuestion, this.state);
+    const sampleCommits = this.craftDays.reduce((total, day) => total + day.commits, 0);
+    const portfolioCounts = [
+      { value: projects.length, label: 'Selected projects' },
+      { value: projects.filter((project) => project.category === 'Research').length, label: 'Research projects' },
+      { value: about.focusAreas.length, label: 'Focus areas' },
+      { value: skills.length, label: 'Skill groups' },
+    ];
 
     const rampSquaresHtml = BLUE_RAMP_HEX.map(
       (hex) => `<i class="ramp-sq" style="background:${hex}"></i>`
@@ -170,32 +170,26 @@ export class BlocksBluePortfolioApp {
               <span>${escapeHtml(item.location)}</span>
             </div>
             <p class="exp-role-outcome">${escapeHtml(item.summary)}</p>
-            <p class="exp-role-outcome" style="color:var(--blue-ice);font-family:var(--font-mono);font-size:13px;margin-top:10px">
-              Impact: ${escapeHtml(item.quantitativeProof)}
-            </p>
+            <ul class="profile-list">
+              ${item.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join('')}
+            </ul>
           </article>
         `
       )
       .join('');
 
-    const shipLogRowsHtml = shipLog
-      .map((entry) => {
-        const disc = DISCIPLINE_META[entry.discipline];
-        return `
-          <button
-            type="button"
-            class="rc-row"
-            data-ship-id="${escapeHtml(entry.id)}"
-            title="Inspect technical specification"
-          >
-            <i class="rc-swatch" style="background:${disc.color}"></i>
-            <span class="rc-date">${escapeHtml(entry.date)}</span>
-            <span class="rc-name">${escapeHtml(entry.title)}</span>
-            <span class="rc-leader"></span>
-            <span class="rc-metric">${escapeHtml(entry.metric)}</span>
-          </button>
-        `;
-      })
+    const focusAreasHtml = about.focusAreas
+      .map((area) => `<dt>${escapeHtml(area.title)}</dt><dd>${escapeHtml(area.detail)}</dd>`)
+      .join('');
+    const skillsHtml = skills
+      .map((skill) => `<dt>${escapeHtml(skill.category)}</dt><dd>${escapeHtml(skill.items.join(' · '))}</dd>`)
+      .join('');
+    const socialsHtml = profile.socials
+      .map((social) => `
+        <a href="${escapeHtml(social.href)}" class="blk-btn blk-btn-outline-ink">
+          ${escapeHtml(social.label)} · ${escapeHtml(social.handle)}
+        </a>
+      `)
       .join('');
 
     const askPromptsHtml = PORTFOLIO_SAMPLE_QUESTIONS.map(
@@ -234,7 +228,7 @@ export class BlocksBluePortfolioApp {
         <!-- Section 01: Split-Screen Flat Blocks Hero + Full-Width Odometer KPI Strip -->
         <section class="portfolio-section" aria-label="Introduction">
           <div class="hero-split-grid">
-            <div class="flat-block block-blue hero-primary-block" data-ax="b" id="hero-blue-block">
+            <div class="flat-block hero-primary-block" data-ax="b" id="hero-blue-block">
               <div>
                 <div class="editorial-kicker-ink">${escapeHtml(profile.roleTitle)}</div>
                 <h1 class="hero-headline split" id="hero-kinetic-headline">${escapeHtml(profile.headline)}</h1>
@@ -265,7 +259,7 @@ export class BlocksBluePortfolioApp {
                   profile.portraitUrl,
                   `Editorial studio portrait of ${profile.name}`,
                   profile.name,
-                  'Product Engineering & Design Systems'
+                  profile.roleTitle
                 )}
               </div>
               <div class="hero-portrait-caption">
@@ -280,35 +274,13 @@ export class BlocksBluePortfolioApp {
             </div>
           </div>
 
-          <!-- Full-Width 4-Column Odometer KPI Row Below Hero Split -->
-          <div class="kpi-strip" aria-label="Key career metrics">
-            <div class="kpi-block">
-              <div class="kpi-number">
-                <span class="od" data-v="${escapeHtml(String(profile.yearsExperience))}">${escapeHtml(String(profile.yearsExperience))}</span><sup>+ yrs</sup>
+          <div class="kpi-strip" aria-label="Portfolio at a glance">
+            ${portfolioCounts.map(({ value, label }) => `
+              <div class="kpi-block">
+                <div class="kpi-number"><span class="od" data-v="${value}">${value}</span></div>
+                <div class="kpi-label">${escapeHtml(label)}</div>
               </div>
-              <div class="kpi-label">Shipping Production Web &amp; Data Systems</div>
-            </div>
-
-            <div class="kpi-block">
-              <div class="kpi-number">
-                <span class="od" data-v="${escapeHtml(String(profile.projectsShipped))}">${escapeHtml(String(profile.projectsShipped))}</span><sup>shipped</sup>
-              </div>
-              <div class="kpi-label">Products, Design Systems &amp; OSS Tools</div>
-            </div>
-
-            <div class="kpi-block">
-              <div class="kpi-number">
-                <span class="od" data-v="${escapeHtml(totalYearCommitsFormatted)}">${escapeHtml(totalYearCommitsFormatted)}</span><sup>commits</sup>
-              </div>
-              <div class="kpi-label">Verified Across 365 Days &amp; ${releaseDaysCount} Major Releases</div>
-            </div>
-
-            <div class="kpi-block">
-              <div class="kpi-number">
-                <span class="od" data-v="${escapeHtml(String(profile.uptimeOrLatencyMetric))}">${escapeHtml(String(profile.uptimeOrLatencyMetric))}</span><sup>${escapeHtml(profile.uptimeOrLatencyUnit)}</sup>
-              </div>
-              <div class="kpi-label">${escapeHtml(profile.uptimeOrLatencyLabel)}</div>
-            </div>
+            `).join('')}
           </div>
         </section>
 
@@ -316,17 +288,13 @@ export class BlocksBluePortfolioApp {
         <section class="portfolio-section" id="selected-work" aria-labelledby="work-heading">
           <div class="section-header-row">
             <div>
-              <div class="editorial-kicker">02. Selected Case Studies</div>
-              <h2 class="section-title" id="work-heading">Architectural software built for speed and clarity.</h2>
-              <p class="section-subtitle">Click any block to inspect the engineering problem, system architecture, and traceable deliverables.</p>
+              <h2 class="section-title" id="work-heading">Selected work</h2>
             </div>
 
             <div class="segmented-bar" role="group" aria-label="Filter projects by discipline" id="work-filter-bar">
               <button type="button" class="seg-btn" data-work-filter="all" aria-pressed="true">All Work</button>
-              <button type="button" class="seg-btn" data-work-filter="systems" aria-pressed="false">Systems &amp; Data</button>
-              <button type="button" class="seg-btn" data-work-filter="design" aria-pressed="false">Design Systems</button>
-              <button type="button" class="seg-btn" data-work-filter="creative" aria-pressed="false">Creative Tech</button>
-              <button type="button" class="seg-btn" data-work-filter="oss" aria-pressed="false">Open Source</button>
+              <button type="button" class="seg-btn" data-work-filter="systems" aria-pressed="false">Software</button>
+              <button type="button" class="seg-btn" data-work-filter="creative" aria-pressed="false">Research</button>
             </div>
           </div>
 
@@ -337,9 +305,8 @@ export class BlocksBluePortfolioApp {
         <section class="portfolio-section" id="craft-grid" aria-labelledby="craft-heading">
           <div class="section-header-row">
             <div>
-              <div class="editorial-kicker">03. 365 Squares of Craft</div>
-              <h2 class="section-title" id="craft-heading">Every square is a day of shipping code and design.</h2>
-              <p class="section-subtitle">Hover to magnify · click any day to inspect milestones · drag across weeks to sum commits · filter by discipline wave.</p>
+              <h2 class="section-title" id="craft-heading">Craft Grid demo</h2>
+              <p class="section-subtitle">Explore a sample contribution calendar. Select a day or drag across dates to inspect the sample activity.</p>
             </div>
           </div>
 
@@ -375,9 +342,9 @@ export class BlocksBluePortfolioApp {
               <div class="craft-day-card" id="craft-day-readout"></div>
 
               <div class="craft-range-card" id="craft-range-readout">
-                <div class="mono" style="font-size:12px;font-weight:600" id="craft-range-kicker">ANNUAL CRAFT TOTAL · 365 DAYS</div>
+                <div class="mono" style="font-size:12px;font-weight:600" id="craft-range-kicker">SAMPLE ACTIVITY · 365 DAYS</div>
                 <div class="tabular" style="font-size:52px;font-weight:300;letter-spacing:-0.045em;line-height:1;display:flex;align-items:flex-start">
-                  <span id="craft-range-odo">${escapeHtml(totalYearCommitsFormatted)}</span>
+                  <span id="craft-range-odo">${sampleCommits.toLocaleString('en-US')}</span>
                   <sup class="mono" style="font-size:13px;font-weight:600;margin:0.32em 0 0 0.25em">commits</sup>
                 </div>
                 <div class="mono" style="font-size:12.5px" id="craft-range-sub">
@@ -388,43 +355,23 @@ export class BlocksBluePortfolioApp {
           </div>
         </section>
 
-        <!-- Section 04: Experience, Attributable Proof & Traceable Ship Log (.rc) -->
         <section class="portfolio-section" id="experience" aria-labelledby="exp-heading">
           <div class="section-header-row">
-            <div>
-              <div class="editorial-kicker">04. Experience &amp; Ship Log</div>
-              <h2 class="section-title" id="exp-heading">Proven impact across product squads and open source.</h2>
-            </div>
+            <h2 class="section-title" id="exp-heading">About &amp; experience</h2>
           </div>
-
           <div class="exp-two-col">
             <div>
-              ${experienceHtml}
-
-              <!-- Attributable Testimonial Placed Directly Adjacent to Engineering Claims -->
-              <aside class="testimonial-block" aria-label="Colleague recommendation">
-                <p class="testimonial-quote">“${escapeHtml(testimonial.quote)}”</p>
-                <div class="testimonial-author">
-                  <strong>${escapeHtml(testimonial.author)}</strong>
-                  <span aria-hidden="true"> · </span>
-                  <span>${escapeHtml(testimonial.role)}, ${escapeHtml(testimonial.organization)}</span>
-                </div>
-              </aside>
-            </div>
-
-            <div class="shiplog-block">
-              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:10px">
-                <div>
-                  <div class="mono" style="font-size:12px;font-weight:600">TRACEABLE RELEASE LEDGER</div>
-                  <h3 style="font-size:24px;font-weight:500;letter-spacing:-0.025em;margin-top:2px">Recent Production Ships</h3>
-                </div>
-                <span class="mono tabular" style="font-size:12px;font-weight:600">${shipLog.length} VERIFIED</span>
+              <div class="profile-about">
+                ${about.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('')}
               </div>
-              <p style="font-size:14px;margin-bottom:14px;color:#182438">
-                Select any row to open its architectural notes and linked case study.
-              </p>
-              <div id="shiplog-rows">${shipLogRowsHtml}</div>
+              ${experienceHtml}
             </div>
+            <aside class="profile-details">
+              <h3>Focus areas</h3>
+              <dl>${focusAreasHtml}</dl>
+              <h3>Skills</h3>
+              <dl>${skillsHtml}</dl>
+            </aside>
           </div>
         </section>
 
@@ -448,7 +395,7 @@ export class BlocksBluePortfolioApp {
                     class="ask-input"
                     id="portfolio-ask-input"
                     autocomplete="off"
-                    placeholder="Ask about stack, latency wins, design systems, commits, or availability…"
+                    placeholder="Ask about skills, research, experience, or availability…"
                     value="${escapeHtml(this.activeAskQuestion)}"
                     aria-label="Ask a question about this portfolio"
                   />
@@ -486,19 +433,14 @@ export class BlocksBluePortfolioApp {
                   Let’s build high-craft software together.
                 </h3>
                 <p style="font-size:15.5px;line-height:1.55;margin-top:12px">
-                  Reach out directly via email or leave a project brief below. Replies within 24 hours.
+                  Reach out by email or use the form to prepare a message in your email app.
                 </p>
 
                 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
                   <button type="button" class="blk-btn blk-btn-ink" id="contact-copy-email-btn">
                     Copy ${escapeHtml(profile.email)}
                   </button>
-                  <a href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="blk-btn blk-btn-outline-ink">
-                    GitHub ↗
-                  </a>
-                  <a href="${escapeHtml(profile.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="blk-btn blk-btn-outline-ink">
-                    LinkedIn ↗
-                  </a>
+                  ${socialsHtml}
                 </div>
               </div>
 
@@ -528,7 +470,7 @@ export class BlocksBluePortfolioApp {
                   aria-label="Project or role details"
                 ></textarea>
                 <button type="submit" class="blk-btn blk-btn-ink" style="width:100%">
-                  Send Brief →
+                  Open Email Draft →
                 </button>
                 <div id="contact-form-feedback" class="mono" style="font-size:12.5px;font-weight:600;display:none"></div>
               </form>
@@ -606,26 +548,12 @@ export class BlocksBluePortfolioApp {
         const isFlagship = Boolean(project.flagship) && this.activeWorkFilter === 'all' && idx === 0;
         const cardCls = isFlagship ? 'work-card work-card-flagship' : 'work-card';
 
-        const mediaSectionHtml = project.imageUrl
-          ? `
-            <div class="work-card-media">
-              ${this.renderResilientImageHtml(
-                project.imageUrl,
-                project.imageAlt ?? project.title,
-                project.title,
-                project.stack
-              )}
-            </div>
-          `
-          : `
-            <div class="work-card-typographic-art" style="background:${escapeHtml(project.accentBg ?? '#4D8EFF')};color:var(--ink)">
-              <div class="mono" style="font-size:12px;font-weight:600">${escapeHtml(project.clientOrContext)} · DETERMINISTIC ENGINE</div>
-              <div class="tabular" style="font-size:46px;font-weight:300;letter-spacing:-0.045em;line-height:1;margin:18px 0">
-                0.4<span class="mono" style="font-size:16px;font-weight:600;margin-left:4px">ms AST</span>
-              </div>
-              <div class="mono" style="font-size:12px">100,000 rows · 0.00 floating-point drift · 420+ unit assertions</div>
-            </div>
-          `;
+        const mediaSectionHtml = `
+          <div class="work-card-typographic-art">
+            <div class="mono">${escapeHtml(project.category)} · ${escapeHtml(project.year)}</div>
+            <div class="work-card-display">${escapeHtml(project.role)}</div>
+          </div>
+        `;
 
         return `
           <button
@@ -639,18 +567,18 @@ export class BlocksBluePortfolioApp {
               <div>
                 <!-- Zero-Pill Clean Unboxed Metadata with Typographic Separators -->
                 <div class="work-meta-unboxed">
-                  <span>${escapeHtml(project.disciplineLabel)}</span>
+                  <span>${escapeHtml(project.category)}</span>
                   <span aria-hidden="true">·</span>
                   <span>${escapeHtml(project.year)}</span>
                   <span aria-hidden="true">·</span>
-                  <span>${escapeHtml(project.stack)}</span>
+                  <span>${escapeHtml(project.stack.join(' · '))}</span>
                 </div>
                 <h3 class="work-title">${escapeHtml(project.title)}</h3>
                 <p class="work-summary" style="margin-top:12px">${escapeHtml(project.summary)}</p>
               </div>
 
               <div class="work-impact-bar">
-                <span class="work-impact-metric">${escapeHtml(project.impactMetric)}</span>
+                <span class="work-impact-metric">${escapeHtml(project.tagline)}</span>
                 <span class="work-open-cue">Inspect Case Study →</span>
               </div>
             </div>
@@ -733,7 +661,7 @@ export class BlocksBluePortfolioApp {
 
     if (!summary) {
       const totalYearCommits = this.craftDays.reduce((acc, d) => acc + d.commits, 0);
-      kickerEl.textContent = 'ANNUAL CRAFT TOTAL · 365 DAYS';
+      kickerEl.textContent = 'SAMPLE ACTIVITY · 365 DAYS';
       subEl.textContent = 'Drag across any span of squares above to calculate sprint velocity';
       this.rangeOdo?.rollToFormatted(totalYearCommits.toLocaleString('en-US'), { dur: 0.5 });
       if (resetBtn) resetBtn.style.display = 'none';
@@ -886,17 +814,6 @@ export class BlocksBluePortfolioApp {
       this.renderCraftRangeSummary(null);
     });
 
-    // Traceable Ship Log rows
-    this.root.querySelectorAll<HTMLButtonElement>('[data-ship-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.shipId;
-        const entry = this.state.shipLog.find((s) => s.id === id);
-        if (entry) {
-          this.openShipLogDrawer(entry);
-        }
-      });
-    });
-
     // "Ask My Portfolio" form & prompt buttons
     const askForm = this.root.querySelector<HTMLFormElement>('#portfolio-ask-form');
     const askInput = this.root.querySelector<HTMLInputElement>('#portfolio-ask-input');
@@ -931,26 +848,13 @@ export class BlocksBluePortfolioApp {
       const message = String(fd.get('message') ?? '').trim();
       if (!senderName || !senderEmail || !message) return;
 
-      try {
-        const existing = JSON.parse(
-          window.localStorage.getItem('blocks_blue_inquiries_v1') ?? '[]'
-        ) as unknown[];
-        existing.push({
-          senderName,
-          senderEmail,
-          message,
-          sentAt: new Date().toISOString(),
-        });
-        window.localStorage.setItem('blocks_blue_inquiries_v1', JSON.stringify(existing));
-      } catch {
-        // Ignore storage errors
-      }
-
-      contactForm.reset();
+      const subject = encodeURIComponent(`Portfolio inquiry from ${senderName}`);
+      const body = encodeURIComponent(`${message}\n\n${senderName}\n${senderEmail}`);
       if (feedbackEl) {
         feedbackEl.style.display = 'block';
-        feedbackEl.textContent = `Brief recorded for ${this.state.profile.name} — thank you, ${senderName}.`;
+        feedbackEl.textContent = 'Review and send the draft from your email app.';
       }
+      window.location.href = `mailto:${this.state.profile.email}?subject=${subject}&body=${body}`;
     });
 
     // Drawer close controls
@@ -964,7 +868,7 @@ export class BlocksBluePortfolioApp {
 
   private executeAsk(question: string): void {
     this.activeAskQuestion = question;
-    const res = answerPortfolioQuestion(question, this.state, this.craftDays);
+    const res = answerPortfolioQuestion(question, this.state);
 
     const supEl = this.root.querySelector<HTMLElement>('#ask-answer-sup');
     const headEl = this.root.querySelector<HTMLElement>('#ask-answer-headline');
@@ -1009,100 +913,37 @@ export class BlocksBluePortfolioApp {
   }
 
   private openProjectDrawer(project: CaseStudyProject): void {
-    const deliverablesHtml = project.deliverables
-      .map(
-        (d) => `
-          <div class="rc-row" style="cursor:default">
-            <i class="rc-swatch" style="background:var(--blue-primary)"></i>
-            <span class="rc-date">${escapeHtml(d.date)}</span>
-            <span class="rc-name">${escapeHtml(d.item)}</span>
-            <span class="rc-leader"></span>
-            <span class="rc-metric">${escapeHtml(d.metric)}</span>
-          </div>
-        `
-      )
+    const highlights = project.highlights
+      .map((highlight) => `<li>${escapeHtml(highlight)}</li>`)
+      .join('');
+    const links = [
+      { label: 'Source', url: project.repoUrl },
+      { label: 'Live project', url: project.liveUrl },
+    ].filter(({ url }) => url)
+      .map(({ label, url }) => `
+        <a class="blk-btn blk-btn-outline-ink" href="${escapeHtml(url)}">${label} ↗</a>
+      `)
       .join('');
 
-    const mediaHtml = project.imageUrl
-      ? `
-        <div class="drawer-media-frame">
-          ${this.renderResilientImageHtml(
-            project.imageUrl,
-            project.imageAlt ?? project.title,
-            project.title,
-            project.stack
-          )}
-        </div>
-      `
-      : '';
-
     this.openDrawerShell(
-      `${project.disciplineLabel.toUpperCase()} · ${project.year}`,
+      `${project.category} · ${project.year}`,
       project.title,
       `
-        ${mediaHtml}
-
-        <div style="padding:18px 20px;background:var(--blue-primary);color:var(--ink)">
-          <div class="mono" style="font-size:11.5px;font-weight:600">VERIFIED OUTCOME</div>
-          <div style="font-size:20px;font-weight:600;margin-top:4px">${escapeHtml(project.impactMetric)}</div>
-          <div class="mono" style="font-size:12px;margin-top:6px">${escapeHtml(project.clientOrContext)} · ${escapeHtml(project.stack)}</div>
+        <div class="project-overview">
+          <strong>${escapeHtml(project.role)}</strong>
+          <p>${escapeHtml(project.summary)}</p>
         </div>
-
         <div>
-          <h4 class="mono" style="font-size:12px;font-weight:600;color:var(--muted-on-bone);margin-bottom:6px">01. PROBLEM &amp; CONSTRAINT</h4>
-          <p style="font-size:15.5px;line-height:1.6">${escapeHtml(project.challenge)}</p>
+          <h4>Highlights</h4>
+          <ul class="profile-list">${highlights}</ul>
         </div>
-
         <div>
-          <h4 class="mono" style="font-size:12px;font-weight:600;color:var(--muted-on-bone);margin-bottom:6px">02. SYSTEM ARCHITECTURE</h4>
-          <p style="font-size:15.5px;line-height:1.6">${escapeHtml(project.architecture)}</p>
+          <h4>Technology</h4>
+          <p>${escapeHtml(project.stack.join(' · '))}</p>
         </div>
-
-        <div>
-          <h4 class="mono" style="font-size:12px;font-weight:600;color:var(--muted-on-bone);margin-bottom:8px">03. KEY DELIVERABLES</h4>
-          <div>${deliverablesHtml}</div>
-        </div>
+        ${links ? `<div class="hero-actions">${links}</div>` : ''}
       `
     );
-  }
-
-  private openShipLogDrawer(entry: ShipLogEntry): void {
-    const linked = entry.relatedProjectId
-      ? this.state.projects.find((p) => p.id === entry.relatedProjectId)
-      : undefined;
-    const disc = DISCIPLINE_META[entry.discipline];
-
-    this.openDrawerShell(
-      `RELEASE SPECIFICATION · ${entry.date} 2026`,
-      entry.title,
-      `
-        <div style="padding:20px 22px;background:var(--ink);color:var(--bone)">
-          <div class="mono" style="font-size:12px;color:${disc.color}">${escapeHtml(disc.label)} · ${escapeHtml(entry.metric)}</div>
-          <p style="font-size:16px;line-height:1.6;margin-top:10px">${escapeHtml(entry.detail)}</p>
-        </div>
-
-        ${
-          linked
-            ? `
-              <div style="padding:20px 22px;background:var(--paper);border:1.5px solid var(--ink)">
-                <div class="mono" style="font-size:11.5px;font-weight:600">PART OF CASE STUDY</div>
-                <div style="font-size:18px;font-weight:600;margin-top:4px">${escapeHtml(linked.title)}</div>
-                <p style="font-size:14.5px;margin-top:8px">${escapeHtml(linked.summary)}</p>
-                <button type="button" class="blk-btn blk-btn-primary" id="drawer-jump-project-btn" style="margin-top:16px">
-                  Open Full Case Study →
-                </button>
-              </div>
-            `
-            : ''
-        }
-      `
-    );
-
-    if (linked) {
-      this.root.querySelector('#drawer-jump-project-btn')?.addEventListener('click', () => {
-        this.openProjectDrawer(linked);
-      });
-    }
   }
 
   private openResumeDrawer(): void {
@@ -1115,7 +956,7 @@ export class BlocksBluePortfolioApp {
               <span>${escapeHtml(e.role)} · ${escapeHtml(e.company)}</span>
               <span class="mono" style="font-size:12px">${escapeHtml(e.period)}</span>
             </div>
-            <p style="font-size:14px;margin-top:6px">${escapeHtml(e.quantitativeProof)}</p>
+            <p style="font-size:14px;margin-top:6px">${escapeHtml(e.summary)}</p>
           </div>
         `
       )
@@ -1139,21 +980,18 @@ export class BlocksBluePortfolioApp {
         <div>
           <h4 class="mono" style="font-size:12px;font-weight:600;margin-bottom:6px">CORE CAPABILITIES</h4>
           <p style="font-size:14.5px;line-height:1.6">
-            TypeScript · Rust (WebAssembly) · React · HTML5 Canvas &amp; WebGL · Design Systems &amp; Motion Tokens (GSAP) · WebAudio DSP · High-Cardinality Data Visualization
+            ${escapeHtml(portfolioData.skills.flatMap((skill) => skill.items).join(' · '))}
           </p>
         </div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <button type="button" class="blk-btn blk-btn-primary" id="print-resume-btn">
-            Print / Save PDF
-          </button>
+          <a class="blk-btn blk-btn-primary" href="${escapeHtml(profile.resumeUrl)}" download>
+            Download résumé PDF
+          </a>
         </div>
       `
     );
 
-    this.root.querySelector('#print-resume-btn')?.addEventListener('click', () => {
-      window.print();
-    });
   }
 
   private openProfileEditorDrawer(): void {
@@ -1203,17 +1041,6 @@ export class BlocksBluePortfolioApp {
             <input id="ed-avail" name="availability" class="editor-input" required value="${escapeHtml(p.availability)}" />
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-            <div class="editor-field-group">
-              <label class="editor-label" for="ed-years">Years of Experience</label>
-              <input id="ed-years" name="yearsExperience" type="number" min="1" max="50" class="editor-input" required value="${escapeHtml(String(p.yearsExperience))}" />
-            </div>
-            <div class="editor-field-group">
-              <label class="editor-label" for="ed-shipped">Projects Shipped</label>
-              <input id="ed-shipped" name="projectsShipped" type="number" min="1" max="500" class="editor-input" required value="${escapeHtml(String(p.projectsShipped))}" />
-            </div>
-          </div>
-
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
             <button type="submit" class="blk-btn blk-btn-primary">
               Save &amp; Apply Changes
@@ -1241,8 +1068,6 @@ export class BlocksBluePortfolioApp {
           location: String(fd.get('location') ?? this.state.profile.location).trim(),
           email: String(fd.get('email') ?? this.state.profile.email).trim(),
           availability: String(fd.get('availability') ?? this.state.profile.availability).trim(),
-          yearsExperience: Math.max(1, Number(fd.get('yearsExperience')) || 8),
-          projectsShipped: Math.max(1, Number(fd.get('projectsShipped')) || 34),
         },
       };
       savePortfolioState(this.state);

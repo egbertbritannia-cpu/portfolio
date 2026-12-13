@@ -1,20 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci --no-audit --no-fund && npm --prefix portfolioo ci --no-audit --no-fund && npm --prefix personal-portfolio ci --no-audit --no-fund",
-  "buildCommand": "npm run build && npm --prefix portfolioo run build && NEXT_PUBLIC_PERSONAL_PORTFOLIO_BASE_PATH=/personal npm --prefix personal-portfolio run build && node scripts/assemble-vercel.mjs",
-  "outputDirectory": "dist",
-  "functions": {
-    "api/ghost.ts": { "includeFiles": "backend/src/data/**" }
-  },
+  "installCommand": "npm --prefix portfolioo ci --no-audit --no-fund",
+  "buildCommand": "npm --prefix portfolioo run build",
+  "outputDirectory": "portfolioo/dist",
   "redirects": [
-    { "source": "/portfolioo", "destination": "/portfolioo/", "permanent": false },
-    { "source": "/personal", "destination": "/personal/", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/api/:route(health|members)", "destination": "/api/ghost?vercelRoute=:route" },
-    { "source": "/api/members/:id", "destination": "/api/ghost?vercelRoute=members/:id" },
-    { "source": "/portfolioo/", "destination": "/portfolioo/index.html" },
-    { "source": "/personal/", "destination": "/personal/index.html" }
+    { "source": "/portfolioo", "destination": "/", "permanent": false },
+    { "source": "/portfolioo/", "destination": "/", "permanent": false },
+    { "source": "/personal", "destination": "/", "permanent": false },
+    { "source": "/personal/", "destination": "/", "permanent": false },
+    { "source": "/personal/resume.pdf", "destination": "/resume.pdf", "permanent": false },
+    { "source": "/personal/avatar.jpg", "destination": "/avatar.jpg", "permanent": false }
   ]
 }
