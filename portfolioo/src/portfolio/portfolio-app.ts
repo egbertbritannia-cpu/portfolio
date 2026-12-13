@@ -9,7 +9,6 @@
 
 import gsap from 'gsap';
 import { portfolioData } from './profile-content.js';
-import { animateKineticTextIn } from '../design/components/kinetic-text.js';
 import { Odometer, initOdometers, type OdometerElement } from '../design/components/odometer.js';
 import { SOFT, isReducedMotion } from '../design/motion.js';
 import {
@@ -231,7 +230,7 @@ export class BlocksBluePortfolioApp {
             <div class="flat-block hero-primary-block" data-ax="b" id="hero-blue-block">
               <div>
                 <div class="editorial-kicker-ink">${escapeHtml(profile.roleTitle)}</div>
-                <h1 class="hero-headline split" id="hero-kinetic-headline" aria-label="${escapeHtml(profile.headline)}">${escapeHtml(profile.headline)}</h1>
+                <h1 class="hero-headline" id="hero-headline">${escapeHtml(profile.headline)}</h1>
                 <p class="hero-lead">${escapeHtml(profile.bio)}</p>
                 <div class="hero-meta-line">
                   <span>${escapeHtml(profile.location)}</span>
@@ -246,9 +245,6 @@ export class BlocksBluePortfolioApp {
                 </a>
                 <button type="button" class="blk-btn blk-btn-outline-ink" id="open-resume-btn">
                   Resume Summary
-                </button>
-                <button type="button" class="blk-btn blk-btn-outline-ink" id="open-profile-editor-btn">
-                  Customize Profile
                 </button>
               </div>
             </div>
@@ -435,10 +431,11 @@ export class BlocksBluePortfolioApp {
                 <p style="font-size:15.5px;line-height:1.55;margin-top:12px">
                   Reach out by email or use the form to prepare a message in your email app.
                 </p>
+                <a class="contact-email" href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a>
 
                 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
                   <button type="button" class="blk-btn blk-btn-ink" id="contact-copy-email-btn">
-                    Copy ${escapeHtml(profile.email)}
+                    Copy email
                   </button>
                   ${socialsHtml}
                 </div>
@@ -523,11 +520,10 @@ export class BlocksBluePortfolioApp {
     return rows
       .map(
         (r) => `
-          <div class="rc-row" style="color:var(--bone);border-bottom-color:var(--rule-dark);padding:8px 2px">
-            <i class="rc-swatch" style="background:${escapeHtml(r.color)};border-color:var(--ink)"></i>
+          <div class="ask-evidence-row">
+            <i class="rc-swatch" style="background:${escapeHtml(r.color)}" aria-hidden="true"></i>
             <span>${escapeHtml(r.label)}</span>
-            <span class="rc-leader" style="border-bottom-color:rgba(242,245,250,0.28)"></span>
-            <span class="rc-metric" style="color:var(--blue-ice)">${escapeHtml(r.value)}</span>
+            <span class="ask-evidence-value">${escapeHtml(r.value)}</span>
           </div>
         `
       )
@@ -697,11 +693,11 @@ export class BlocksBluePortfolioApp {
       this.askOdo.rollToFormatted(initialText, { dur: 0.55 });
     }
 
-    // One-axis flat block reveal + kinetic split headline on Hero
+    // Animate the headline as one block so the browser can wrap whole words.
     const rm = isReducedMotion();
     const heroBlock = this.root.querySelector<HTMLElement>('#hero-blue-block');
     const portraitBlock = this.root.querySelector<HTMLElement>('#hero-portrait-card');
-    const headlineEl = this.root.querySelector<HTMLElement>('#hero-kinetic-headline');
+    const headlineEl = this.root.querySelector<HTMLElement>('#hero-headline');
 
     if (!rm && heroBlock && portraitBlock && headlineEl) {
       const tl = gsap.timeline();
@@ -711,7 +707,7 @@ export class BlocksBluePortfolioApp {
         { scaleY: 1, opacity: 1, duration: 0.48, stagger: 0.07, ease: SOFT },
         0
       );
-      animateKineticTextIn(headlineEl, tl, 0.12, { stagger: 0.014, duration: 0.36 });
+      tl.fromTo(headlineEl, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36 }, 0.12);
     }
   }
 
@@ -771,9 +767,6 @@ export class BlocksBluePortfolioApp {
     // Resume drawer & Profile customizer buttons
     this.root.querySelector('#open-resume-btn')?.addEventListener('click', () => {
       this.openResumeDrawer();
-    });
-    this.root.querySelector('#open-profile-editor-btn')?.addEventListener('click', () => {
-      this.openProfileEditorDrawer();
     });
     this.root.querySelector('#footer-edit-profile-btn')?.addEventListener('click', () => {
       this.openProfileEditorDrawer();
